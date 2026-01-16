@@ -1,0 +1,26 @@
+extends ../layout-marketing
+
+block vars
+  - var title = 'Create Exam'
+
+block content
+  main#main-content.content.content-alt
+    .container
+      .row
+        .col-lg-6.offset-lg-3.col-xl-4.offset-xl-4
+          .card
+            .card-body
+              .page-header
+                h1 Create Exam
+              p This is the create exam page. Here you can create a new exam.
+
+              form(method='POST', action='/project/create-exam')
+                input(type='hidden', name='_csrf', value=csrfToken)
+                .form-group
+                  label(for='examName') Exam Name
+                  input.form-control(type='text', name='examName', id='examName', required)
+                .form-group
+                  label(for='examDescription') Description
+                  textarea.form-control(name='examDescription', id='examDescription', rows=3)
+                .actions
+                  button.btn.btn-primary(type='submit') Create Exam

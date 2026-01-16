@@ -5,6 +5,7 @@ services:
       - NODE_OPTIONS=--inspect=0.0.0.0:9229
     ports:
       - "127.0.0.1:9230:9229"
+      - "127.0.0.1:3013:3013"
     volumes:
       - ../services/clsi/app:/overleaf/services/clsi/app
       - ../services/clsi/app.js:/overleaf/services/clsi/app.js
@@ -16,6 +17,7 @@ services:
       - NODE_OPTIONS=--inspect=0.0.0.0:9229
     ports:
       - "127.0.0.1:9231:9229"
+      - "127.0.0.1:3010:3010"
     volumes:
       - ../services/chat/app:/overleaf/services/chat/app
       - ../services/chat/app.js:/overleaf/services/chat/app.js
@@ -27,6 +29,7 @@ services:
       - NODE_OPTIONS=--inspect=0.0.0.0:9229
     ports:
       - "127.0.0.1:9232:9229"
+      - "127.0.0.1:3036:3036"
     volumes:
       - ../services/contacts/app:/overleaf/services/contacts/app
       - ../services/contacts/app.js:/overleaf/services/contacts/app.js
@@ -38,6 +41,7 @@ services:
       - NODE_OPTIONS=--inspect=0.0.0.0:9229
     ports:
       - "127.0.0.1:9233:9229"
+      - "127.0.0.1:3016:3016"
     volumes:
       - ../services/docstore/app:/overleaf/services/docstore/app
       - ../services/docstore/app.js:/overleaf/services/docstore/app.js
@@ -49,6 +53,7 @@ services:
       - NODE_OPTIONS=--inspect=0.0.0.0:9229
     ports:
       - "127.0.0.1:9234:9229"
+      - "127.0.0.1:3003:3003"
     volumes:
       - ../services/document-updater/app:/overleaf/services/document-updater/app
       - ../services/document-updater/app.js:/overleaf/services/document-updater/app.js
@@ -60,6 +65,7 @@ services:
       - NODE_OPTIONS=--inspect=0.0.0.0:9229
     ports:
       - "127.0.0.1:9235:9229"
+      - "127.0.0.1:3009:3009"
     volumes:
       - ../services/filestore/app:/overleaf/services/filestore/app
       - ../services/filestore/app.js:/overleaf/services/filestore/app.js
@@ -71,6 +77,7 @@ services:
       - NODE_OPTIONS=--inspect=0.0.0.0:9229
     ports:
       - "127.0.0.1:9239:9229"
+      - "127.0.0.1:3100:3100"
     volumes:
       - ../services/history-v1/api:/overleaf/services/history-v1/api
       - ../services/history-v1/app.js:/overleaf/services/history-v1/app.js
@@ -85,6 +92,7 @@ services:
       - NODE_OPTIONS=--inspect=0.0.0.0:9229
     ports:
       - "127.0.0.1:9236:9229"
+      - "127.0.0.1:3042:3042"
     volumes:
       - ../services/notifications/app:/overleaf/services/notifications/app
       - ../services/notifications/app.ts:/overleaf/services/notifications/app.ts
@@ -96,6 +104,7 @@ services:
       - NODE_OPTIONS=--inspect=0.0.0.0:9229
     ports:
       - "127.0.0.1:9240:9229"
+      - "127.0.0.1:3054:3054"
     volumes:
       - ../services/project-history/app:/overleaf/services/project-history/app
       - ../services/project-history/app.js:/overleaf/services/project-history/app.js
@@ -107,6 +116,7 @@ services:
       - NODE_OPTIONS=--inspect=0.0.0.0:9229
     ports:
       - "127.0.0.1:9237:9229"
+      - "127.0.0.1:3026:3026"
     volumes:
       - ../services/real-time/app:/overleaf/services/real-time/app
       - ../services/real-time/app.js:/overleaf/services/real-time/app.js
@@ -137,3 +147,11 @@ services:
       - ../services/web/transform:/overleaf/services/web/transform
       - ../services/web/types:/overleaf/services/web/types
       - ../services/web/webpack-plugins:/overleaf/services/web/webpack-plugins
+
+  mongo:
+    ports:
+      - "127.0.0.1:27017:27017"
+
+  redis:
+    ports:
+      - "127.0.0.1:6379:6379"

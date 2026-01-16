@@ -198,6 +198,21 @@ function NewProjectButton({
           </li>
           <li role="none">
             <DropdownItem
+              href="/project/create-exam"
+              onClick={e => {
+                e.stopPropagation()
+                sendTrackingEvent({
+                  dropdownMenu: 'create-exam',
+                  dropdownOpen: true,
+                })
+                sendProjectListMB('new-project-click', { item: 'create-exam' })
+              }}
+            >
+              {t('create_exam')}
+            </DropdownItem>
+          </li>
+          <li role="none">
+            <DropdownItem
               onClick={e =>
                 handleModalMenuClick(e, {
                   modalVariant: 'upload_project',

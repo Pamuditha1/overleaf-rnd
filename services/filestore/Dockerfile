@@ -6,7 +6,7 @@ FROM node:22.18.0 AS base
 
 WORKDIR /overleaf/services/filestore
 COPY services/filestore/install_deps.sh /overleaf/services/filestore/
-RUN chmod 0755 ./install_deps.sh && ./install_deps.sh
+RUN chmod 0755 ./install_deps.sh && bash ./install_deps.sh
 
 # Google Cloud Storage needs a writable $HOME/.config for resumable uploads
 # (see https://googleapis.dev/nodejs/storage/latest/File.html#createWriteStream)

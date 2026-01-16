@@ -6,7 +6,7 @@ FROM node:22.18.0 AS base
 
 WORKDIR /overleaf/services/clsi
 COPY services/clsi/install_deps.sh /overleaf/services/clsi/
-RUN chmod 0755 ./install_deps.sh && ./install_deps.sh
+RUN chmod 0755 ./install_deps.sh && bash ./install_deps.sh
 ENTRYPOINT ["/bin/sh", "/entrypoint.sh"]
 COPY services/clsi/entrypoint.sh /
 

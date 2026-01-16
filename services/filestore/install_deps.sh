@@ -4,7 +4,7 @@ set -ex
 
 apt-get update
 
-apt-get install ghostscript imagemagick optipng iproute2 --yes
+apt-get install ghostscript imagemagick optipng iproute2 patch --yes
 
 rm -rf /var/lib/apt/lists/*
 

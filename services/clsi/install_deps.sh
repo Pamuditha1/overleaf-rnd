@@ -6,6 +6,7 @@ apt-get update
 apt-get install -y \
   poppler-utils \
   ghostscript \
+  patch
 
 rm -rf /var/lib/apt/lists/*
 
